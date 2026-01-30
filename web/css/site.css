@@ -1,0 +1,598 @@
+/* HEADER */
+
+    .navbar-logo {
+        height: 120px;      /* augmente ici la taille */
+        width: auto;
+        transition: 0.2s ease;
+    }
+
+    .navbar-brand {
+        display: flex;
+        align-items: center;
+    }
+
+    /* Liens du menu principal */
+    .navbar-nav .nav-link {
+        color: #44aa00 !important;
+        font-weight: 500;
+    }
+
+    /* Au survol */
+    .navbar-nav .nav-link:hover {
+        color: #2e7d00 !important;
+        text-decoration: none;
+    }
+
+    .menu-left {
+        margin-left: 30px; /* ajuste la valeur si besoin */
+
+    }
+
+    .navbar-nav .nav-item {
+        margin-right: 20px; /* espace entre les liens */
+    }
+
+/* BARRE DE RECHERCHE */
+
+    .search-bar-wrapper 
+    {
+        max-width: 1100px;
+        margin: 0 auto 30px auto; 
+    }
+
+    .search-bar-form 
+    {
+        margin: 0;
+    }
+
+    /* Conteneur principal */
+        .search-bar 
+        {
+            background-color: #ffffff;
+            border-radius: 999px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: stretch;
+            overflow: hidden;
+        }
+
+    /* Segments (Départ / Destination / Passagers) */
+        .search-segment 
+        {
+            flex: 1;
+            padding: 3px 15px;
+            border-right: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            background-color: #ffffff;
+        }
+
+        .search-segment:last-of-type 
+        {
+            border-right: none;
+        }
+
+    /* Champs de formulaire */
+        .search-input, .form-control 
+        {
+            border: none !important;
+            box-shadow: none !important;
+            outline: none !important;
+            background-color: #ffffff;
+            border-radius: 14px;
+            padding: 10px 20px;
+            font-size: 15px;
+            color: #000000;
+            width: 100%;
+            transition: all 0.2s ease;
+        }
+
+    /* Placeholder */
+        .search-input::placeholder, .form-control::placeholder 
+        {
+            color: #9ca3af;
+            font-weight: 400;
+        }
+
+    /* Focus propre en vert */
+        .search-input:focus, .form-control:focus 
+        {
+            background-color: #ffffff;
+            box-shadow: 0 0 0 2px #44aa00 !important;
+            border: none !important;
+        }
+
+    /* Bouton de recherche à droite */
+        .search-button-wrapper 
+        {
+            display: flex;
+            align-items: stretch;
+        }
+
+        .search-btn {
+            height: 100%;
+            padding: 0 34px;
+            border-radius: 0 999px 999px 0;
+            border: none;
+            background-color: #44aa00;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 16px;
+            letter-spacing: 0.3px;
+            border-left: 1px solid #44aa00;
+            transition: background-color 0.2s ease;
+        }
+
+        .search-btn:hover,
+        .search-btn:focus {
+            background-color: #3c9300;
+            color: #ffffff;
+        }
+
+    /* RESPONSIVE (petits écrans) */
+        @media (max-width: 768px) 
+        {
+            .wrap > .container 
+            {
+                padding: 30px 12px 20px;
+            }
+
+            .logo-img 
+            {
+                height: 80px;
+                margin-bottom: 10px;
+            }
+
+            h1, .page-title, .site-title 
+            {
+                font-size: 1.6rem;
+                text-align: left;
+            }
+
+            .search-bar-wrapper 
+            {
+                max-width: 100%;
+                margin: 10px 0 25px 0;
+            }
+
+            .search-bar 
+            {
+                flex-direction: column;
+                border-radius: 20px;
+                box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            }
+
+            .search-segment 
+            {
+                border-right: none;
+                border-bottom: 1px solid #e5e7eb;
+                padding: 8px 14px;
+            }
+
+            .search-segment:last-of-type 
+            {
+                border-bottom: none;
+            }
+
+            .search-input, .form-control 
+            {
+                font-size: 15px;
+                padding: 12px 14px;
+                border-radius: 10px;
+            }
+
+            .search-button-wrapper 
+            {
+                width: 100%;
+            }
+
+            .search-btn 
+            {
+                width: 100%;
+                border-radius: 0 0 20px 20px;
+                padding: 12px 0;
+                font-size: 15px;
+            }
+        }
+
+/* RÉSULTATS DE RECHERCHE */
+
+    .resultats-title 
+    {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: #000000;
+    }
+
+    .resultats-voyages 
+    {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 30px;
+    }
+
+    .voyage-card 
+    {
+        background-color: #ffffff;
+        border-radius: 18px;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+        padding: 16px 18px;
+    }
+
+    /* haut de la carte (titre + sous-titre) */
+        .voyage-card-header 
+        {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .voyage-card-main 
+        {
+            flex: 1;
+        }
+
+        .voyage-card-title 
+        {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #000000;
+        }
+
+        .voyage-card-sub 
+        {
+            font-size: 0.9rem;
+            color: #555555;
+        }
+
+        .voyage-card-price 
+        {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #44aa00;
+            white-space: nowrap;;
+        }       
+
+    /* infos en 3 colonnes (places / véhicule / contraintes) */
+        .voyage-card-infos 
+        {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 8px;
+            margin-bottom: 10px;
+        }
+
+        .voyage-card-col 
+        {
+            min-width: 160px;
+            flex: 1;
+        }
+
+        .voyage-label 
+        {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #888888;
+            margin-bottom: 2px;
+        }
+
+        .voyage-value 
+        {
+            font-size: 0.9rem;
+            color: #222222;
+        }
+
+    /* badges places */
+        .badge-places 
+        {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            background-color: #e5e7eb;
+            color: #111827;
+            margin-right: 6px;
+        }
+
+        .badge-places-dispo 
+        {
+            background-color: #dbf9d0;
+            color: #166534;
+        }
+
+        .badge-places-indispo 
+        {
+            background-color: #f89d9d;
+            color: #ffffff;
+        }
+
+    /* pied de carte */
+        .voyage-card-footer 
+        {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 4px;
+        }
+
+        .voyage-btn 
+        {
+            background-color: #44aa00;
+            border-color: #44aa00;
+            color: #ffffff;
+            border-radius: 999px;
+            padding: 4px 14px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .voyage-btn:hover, .voyage-btn:focus 
+        {
+            background-color: #3b9400;
+            border-color: #3b9400;
+        }
+
+        /* Bouton commun */
+        .btn-reserver {
+            padding: 10px 18px;
+            font-weight: 600;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            display: inline-block;
+            transition: all 0.2s ease;
+        }
+
+        /* Bouton réservation OK */
+        .btn-success {
+            background-color: #44aa00;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #3b9400;
+        }
+
+        /* Pas assez de places */
+        .btn-warning {
+            background-color: #facc15;
+            color: #000;
+            cursor: not-allowed;
+        }
+
+        /* Complet */
+        .btn-danger {
+            background-color: #f85454;
+            color: #fff;
+            cursor: not-allowed;
+        }
+
+        /* Bouton login */
+        .btn-primary {
+            background-color: #2563eb;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+
+        .voyage-card-price {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; 
+            align-items: flex-end;          
+            height: 100%;                   
+        }
+
+        /* Prix */
+        .price-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #44aa00;
+        }
+
+        /* Bouton */
+        .price-action .btn {
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+    /* Responsive petit écran */
+        @media (max-width: 768px) 
+        {
+            .voyage-card 
+            {
+                padding: 14px 14px;
+                border-radius: 14px;
+            }
+
+            .voyage-card-infos 
+            {
+                flex-direction: column;
+            }
+
+            .voyage-card-title 
+            {
+                font-size: 1rem;
+            }
+
+            .voyage-card-price 
+            {
+                font-size: 1.2rem;
+                margin-top: 4px;
+            }
+        }
+
+/* FOOTER */
+
+    .footer-cericar 
+    {
+        border-top: 1px solid #222;
+        background-color: #322f30;
+    }
+
+    .footer-brand 
+    {
+        color: #ffffff;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+    }
+
+    .footer-link 
+    {
+        color: #44aa00;
+        text-decoration: none;
+        font-weight: 500;
+        margin: 0 6px;
+    }
+
+    .footer-link:hover 
+    {
+        color: #7ee000;
+    }
+
+    .footer-separator 
+    {
+        color: #ffffff;
+        margin: 0 4px;
+    }
+
+    .footer-project 
+    {
+        color: #ffffff;
+        font-size: 13px;
+    }
+
+    /* EN BAS DE PAGE */
+
+        html, body 
+        {
+            height: 100%;
+        }
+
+        .site-layout 
+        {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .site-content 
+        {
+            flex: 1;
+        }
+
+        .footer-cericar 
+        {
+            margin-top: auto;
+        }
+
+/* IMAGE + BARRE DE RECHERCHE PAR-DESSUS */
+
+    .search-img 
+    {
+        position: relative;
+        z-index: 1;            
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto 80px auto;
+    }
+
+    .search-img img 
+    {
+        width: 100%;
+        display: block;
+        border-radius: 24px;     
+        box-shadow: 0 10px 30px rgba(0,0,0,0.12);    
+         transform-origin: center center;
+        transition: transform 0.5s ease;
+    }
+
+    .search-img:hover img 
+    {
+        transform: scale(1.05);                       
+    }
+
+    .search-img img 
+    {
+        width: 100%;
+        height: 350px;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.6s ease;
+    }
+    
+    .search-img:hover img 
+    {
+        transform: scale(1.06);
+    }
+
+    .search-bar-on-img 
+    {
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        transform: translate(-50%, 50%);
+        width: 90%;
+        max-width: 1900px;
+        margin: 0;
+        z-index: 10;
+    }
+
+    .search-bar-wrapper 
+    {
+        max-width: 1100px;
+    }
+
+    .resultats-voyages, .resultats-title 
+    {
+        margin-top: 20px;
+    }
+
+    @media (max-width: 768px) 
+    {
+        .search-img 
+        {
+            margin-bottom: 80px;
+            border-radius: 18px;
+        }
+
+        .search-img img 
+        {
+            height: 180px;
+        }
+
+        .search-bar-on-img 
+        {
+            position: static;
+            transform: none;
+            width: 100%;
+            max-width: 100%;
+            margin-top: -30px;
+            padding: 0 10px;
+        }
+    }
+
+/* Barre de notification */
+    #notification-banner 
+    {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 2000;
+        padding: 12px 20px;
+        text-align: center;
+        font-weight: 600;
+        background-color: #322f30;
+        color: #ffffff;
+    }
